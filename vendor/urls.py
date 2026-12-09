@@ -1,0 +1,12 @@
+from rest_framework.routers import DefaultRouter
+from django.urls import path, include
+from .import views
+
+router = DefaultRouter()
+router.register('vendor/profile', views.VendorViewSet)
+router.register('vendor/shop', views.ShopViewSet, basename='shop')
+
+urlpatterns = [
+    path('', include(router.urls))
+]
+
